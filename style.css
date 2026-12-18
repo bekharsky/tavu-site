@@ -1,38 +1,108 @@
-:root{color:#152f26;background:#f8faf6;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#265d45;--line:#cfded4}
-*{box-sizing:border-box}
-body,h1,h2,p{margin:0}
-header,footer,main{width:min(1120px,89%);margin:auto}
-header,footer,nav,.logo{display:flex;align-items:center;justify-content:space-between}
-header{height:94px;border-bottom:1px solid var(--line)}
-nav{gap:clamp(16px,3vw,40px)}
-.logo{font-size:1.55rem;font-weight:700;letter-spacing:-.05em;gap:8px}
-.logo img{width:50px;margin-left:-5px}
-a{color:var(--green);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-header a{color:inherit;text-decoration:none}
-nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:7px}
-h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.045em}
-h1{font-size:clamp(3rem,5.4vw,4.7rem);text-wrap:balance}
-h2{font-size:clamp(2rem,3vw,2.7rem)}
-em{color:var(--green)}
-.hero,.help{display:grid;grid-template-columns:42fr 58fr;align-items:center;gap:5%;padding:clamp(50px,7vw,100px) 0}
-.hero p,.help p,article p{margin:20px 0;color:#415b50}
-small,.kicker{display:block;color:#416652;font-size:.86rem}
-.kicker{margin-bottom:20px;text-transform:uppercase;letter-spacing:.11em;font-weight:600}
-.button{display:inline-block;background:var(--green);color:white;padding:11px 22px;border-radius:12px;text-decoration:none;font-weight:600}
-.button:hover{background:#163e2d}
-.art{background:radial-gradient(ellipse at 70% 20%,#e0f7df,transparent 65%),linear-gradient(140deg,#d6ece0,#98c9ad);padding:16% 6%;border-radius:28px}
-.art img{display:block;width:100%;filter:drop-shadow(0 16px 16px #27433630)}
-.help{border-top:1px solid var(--line);align-items:start;gap:7%}
-.help p{max-width:35ch}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:1.08rem;font-weight:600;line-height:1.35;padding:20px 0;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:1.55rem Georgia;color:var(--green)}
-details[open] summary:after{content:"−"}
-details p{max-width:none!important;margin:0 0 22px!important}
-footer{padding:28px 0;border-top:1px solid var(--line);font-size:.9rem;gap:14px;flex-wrap:wrap}
-article{max-width:710px;margin:64px auto 90px}
-article h2{margin-top:42px;font-size:1.8rem}
-article small{margin:20px 0}
-@media(max-width:800px){.hero,.help{grid-template-columns:1fr;gap:36px}.hero p{max-width:48ch}.art{padding:10% 5%}header{height:76px}nav{font-size:.93rem}.logo img{width:42px}article{margin:44px auto}h1{font-size:clamp(2.6rem,10vw,4rem)}}
+@font-face {
+  font-family: Anybody;
+  src: url("./fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Karla;
+  src: url("./fonts/karla.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #222444;
+  --text: #41435b;
+  --accent: #3545a1;
+  --line: #22244436;
+  --display: Anybody, sans-serif;
+  color: var(--ink);
+  font: 112.5%/1.53 Karla, sans-serif;
+  background: #fcf9f6;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 52% 32rem at 88% 16rem, #b3cbf9b8, transparent),
+    radial-gradient(ellipse 43% 26rem at 53% 29rem, #f8b5a68c, transparent),
+    radial-gradient(ellipse 48% 31rem at 8% 2rem, #ffe9b9ab, transparent),
+    radial-gradient(ellipse 58% 30rem at 0% 100%, #d2dcfaaf, transparent),
+    linear-gradient(165deg, #fcf7f3, #fffdfa 70%, #ffede1);
+}
+::selection { color: white; background: var(--accent) }
+header, footer, main { width: min(1180px, 88%); margin: auto }
+header, footer, nav, .logo { display: flex; align-items: center; justify-content: space-between }
+header { height: 100px; border-bottom: 1px solid var(--line) }
+nav { gap: clamp(18px, 3vw, 42px); font-weight: 600 }
+.logo { font: 780 1.65rem/1 var(--display); letter-spacing: -.033em; gap: 8px }
+.logo img { width: 52px; margin-left: -5px }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+header a { color: inherit; text-decoration: none }
+nav a:hover, nav [aria-current] { text-decoration: underline; text-underline-offset: 7px }
+h1, h2 { font: 680 clamp(2.1rem, 3.4vw, 2.85rem)/1.07 var(--display); letter-spacing: -.033em }
+h1 { font-size: clamp(2.6rem, 5.9vw, 4.55rem); line-height: .96 }
+em { color: var(--accent); font-style: normal; font-weight: 490 }
+.hero, .help {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: 5%;
+  padding: clamp(56px, 6.5vw, 96px) 0;
+}
+.hero p, .help p, article p { margin: 21px 0; color: var(--text) }
+.hero p { max-width: 39ch; font-size: 1.08rem; line-height: 1.45 }
+small, .kicker { display: block; font-size: .88rem; font-weight: 600 }
+.kicker { margin-bottom: 24px; color: var(--accent) }
+.button {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: 12px 26px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.button:hover { background: var(--accent) }
+.art img { display: block; width: 100%; filter: drop-shadow(0 22px 26px #37305926) drop-shadow(0 3px 4px #27214317) }
+.help { border-top: 1px solid var(--line); align-items: start; gap: 7% }
+.help > div:first-child p { max-width: 34ch }
+details { border-bottom: 1px solid var(--line) }
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 1.12rem;
+  font-weight: 690;
+  line-height: 1.35;
+  padding: 20px 0;
+  gap: 12px;
+}
+details:first-child summary { padding-top: 0 }
+summary:hover { color: var(--accent) }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 480 1.5rem/1 var(--display); color: var(--accent) }
+details[open] summary::after { content: "−" }
+.help details p { margin: 0 0 22px }
+footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: .9rem; gap: 14px; flex-wrap: wrap }
+article { max-width: 700px; margin: 72px auto 96px }
+article h1 { font-size: clamp(2.3rem, 6vw, 3.9rem) }
+article h2 { margin-top: 44px; font-size: 1.65rem; letter-spacing: -.03em }
+article small { margin: 20px 0 }
+article p { line-height: 1.65; color: #303049 }
+@media (max-width: 800px) {
+  header { height: 76px }
+  nav { font-size: .9rem }
+  .logo img { width: 42px }
+  .hero, .help { grid-template-columns: 1fr; gap: 42px; padding: 48px 0 }
+  h1 { font-size: clamp(2.25rem, 12vw, 4rem) }
+  article { margin: 44px auto }
+  .art { max-width: 580px }
+  .hero p { font-size: 1rem }
+  body { background-size: 130% 100%; background-position: center }
+}
